@@ -237,56 +237,7 @@
 <body>
 <script>
 
-const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
-const volumeSlider = document.getElementById("volumeSlider");
-const volumeValue = document.getElementById("volumeValue");
 
-// Odczytanie zapamiętanych ustawień
-const savedVolume = localStorage.getItem("geobiqVolume");
-const musicEnabled = localStorage.getItem("geobiqMusic") === "true";
-
-volumeSlider.value = savedVolume !== null ? savedVolume : 40;
-music.volume = volumeSlider.value / 100;
-volumeValue.textContent = volumeSlider.value + "%";
-
-// Automatyczne odtwarzanie
-music.muted = !musicEnabled;
-
-music.play().then(() => {
-    musicButton.textContent = musicEnabled
-        ? "🔊 Wycisz muzykę"
-        : "🔇 Włącz muzykę";
-}).catch(() => {
-    musicButton.textContent = "▶ Włącz muzykę";
-});
-
-// Włączanie i wyciszanie muzyki
-musicButton.addEventListener("click", async () => {
-    if (music.muted) {
-        music.muted = false;
-
-        try {
-            await music.play();
-            localStorage.setItem("geobiqMusic", "true");
-            musicButton.textContent = "🔊 Wycisz muzykę";
-        } catch (error) {
-            music.muted = true;
-            alert("Nie udało się uruchomić muzyki.");
-        }
-    } else {
-        music.muted = true;
-        localStorage.setItem("geobiqMusic", "false");
-        musicButton.textContent = "🔇 Włącz muzykę";
-    }
-});
-
-// Regulacja głośności
-volumeSlider.addEventListener("input", () => {
-    music.volume = volumeSlider.value / 100;
-    volumeValue.textContent = volumeSlider.value + "%";
-    localStorage.setItem("geobiqVolume", volumeSlider.value);
-});
     
 </script>    
 <audio id="backgroundMusic" autoplay muted loop>
@@ -386,6 +337,29 @@ volumeSlider.addEventListener("input", () => {
     © 2026 GEOBIQ. Wszystkie prawa zastrzeżone.
 </footer>
 
+<section id="settings" style="padding: 35px 20px; text-align: center;">
+    <h2>⚙️ Ustawienia GEOBIQ</h2>
+
+    <h3 style="margin-top: 20px;">🎧 Muzyka w tle</h3>
+
+    <button id="musicButton" class="play-button" style="margin-top: 15px;">
+        🔇 Włącz muzykę
+    </button>
+
+    <div style="margin: 20px auto; max-width: 300px;">
+        <label for="volumeSlider">🔊 Głośność: </label>
+        <span id="volumeValue">40%</span>
+
+        <input
+            type="range"
+            id="volumeSlider"
+            min="0"
+            max="100"
+            value="40"
+            style="width: 100%; margin-top: 10px;"
+        >
+    </div>
+</section>
 <script>
     function startGame() {
         alert("Witaj w GEOBIQ! Już niedługo rozpoczniesz swoją przygodę!");
@@ -395,6 +369,54 @@ volumeSlider.addEventListener("input", () => {
         alert("Wybrana kategoria: " + category + ". Wkrótce dostępna!");
     }
 </script>
+<script>
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const volumeSlider = document.getElementById("volumeSlider");
+const volumeValue = document.getElementById("volumeValue");
 
+const savedVolume = localStorage.getItem("geobiqVolume");
+const musicEnabled = localStorage.getItem("geobiqMusic") === "true";
+
+volumeSlider.value = savedVolume !== null ? savedVolume : 40;
+music.volume = volumeSlider.value / 100;
+
+volumeValue.textContent = volumeSlider.value + "%";
+
+music.muted = !musicEnabled;
+
+music.play().then(() => {
+    musicButton.textContent = musicEnabled
+        ? "🔊 Wycisz muzykę"
+        : "🔇 Włącz muzykę";
+}).catch(() => {
+    musicButton.textContent = "🔇 Włącz muzykę";
+});
+
+musicButton.addEventListener("click", async () => {
+    if (music.muted) {
+        music.muted = false;
+
+        try {
+            await music.play();
+            localStorage.setItem("geobiqMusic", "true");
+            musicButton.textContent = "🔊 Wycisz muzykę";
+        } catch (error) {
+            music.muted = true;
+            alert("Nie udało się odtworzyć muzyki.");
+        }
+    } else {
+        music.muted = true;
+        localStorage.setItem("geobiqMusic", "false");
+        musicButton.textContent = "🔇 Włącz muzykę";
+    }
+});
+
+volumeSlider.addEventListener("input", () => {
+    music.volume = volumeSlider.value / 100;
+    volumeValue.textContent = volumeSlider.value + "%";
+    localStorage.setItem("geobiqVolume", volumeSlider.value);
+});
+</script>
 </body>
 </html>
