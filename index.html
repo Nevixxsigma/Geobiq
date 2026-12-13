@@ -235,7 +235,38 @@
 </head>
 
 <body>
+<script>
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const volumeSlider = document.getElementById("volumeSlider");
+const volumeValue = document.getElementById("volumeValue");
 
+// Głośność początkowa
+music.volume = 0.4;
+
+// Próba automatycznego uruchomienia muzyki
+music.play().catch(() => {
+    console.log("Przeglądarka czeka na zgodę użytkownika.");
+});
+
+// Przycisk włączania i wyciszania muzyki
+musicButton.addEventListener("click", () => {
+    music.muted = !music.muted;
+
+    musicButton.textContent = music.muted
+        ? "🔇 Włącz muzykę"
+        : "🔊 Wycisz muzykę";
+});
+
+// Regulacja głośności
+volumeSlider.addEventListener("input", () => {
+    music.volume = volumeSlider.value / 100;
+    volumeValue.textContent = volumeSlider.value + "%";
+});
+</script>    
+<audio id="backgroundMusic" autoplay muted loop>
+    <source src="muzyka-chill.mp3" type="audio/mpeg">
+</audio>
 
 <header>
     <div class="logo">
