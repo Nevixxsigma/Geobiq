@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEOBIQ - Odkrywaj świat wiedzy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f9fc;
+            color: #17243b;
+        }
+
+        header {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            border-bottom: 1px solid #e9edf4;
+        }
+
+ 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+    font-weight: 900;
+    color: #3478ed;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo-globe {
+    font-size: 32px;
+}
+
+.logo-word {
+    color: #3478ed;
+ 
+
+}
+
+.logo-word .biq {
+    color: #20b879;
+}
+
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #667085;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #3478ed;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 95px 20px 85px;
+            background: linear-gradient(135deg, #edf5ff, #ffffff);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0edff;
+            color: #3478ed;
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 72px);
+            font-weight: 900;
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #3478ed;
+        }
+
+        .hero p {
+            color: #718096;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 550px;
+            margin: 0 auto 32px;
+        }
+
+        .play-button {
+            background: #3478ed;
+            color: white;
+            border: none;
+            padding: 17px 38px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px #3478ed35;
+            transition: 0.2s;
+        }
+
+        .play-button:hover {
+            background: #2264d5;
+            transform: translateY(-3px);
+        }
+
+        .categories {
+            padding: 65px 8%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .section-title {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #8792a5;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e9edf4;
+            border-radius: 18px;
+            padding: 28px 23px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #3478ed;
+            box-shadow: 0 12px 30px #17243b0d;
+        }
+
+        .emoji {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #8792a5;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .challenge {
+            margin: 15px 8% 70px;
+            padding: 35px;
+            background: #eaf2ff;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .challenge h2 {
+            margin-bottom: 10px;
+        }
+
+        .challenge p {
+            color: #718096;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #9aa4b5;
+            background: white;
+            border-top: 1px solid #e9edf4;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 0 5%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .challenge {
+                margin: 15px 5% 50px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<header>
+    <div class="logo">
+        <span class="logo-globe">🌍</span>
+        <span class="logo-word">GEO<span class="biq">BIQ</span></span>
+    </div>
+
+    <nav>
+        <a href="#">Główna</a>
+        <a href="#categories">Kategorie</a>
+        <a href="#challenge">Wyzwanie</a>
+    </nav>
+</header>
+
+
+<section class="hero">
+    <div class="tag">🌍 TWÓJ ŚWIAT WIEDZY</div>
+
+    <h1>Jak dobrze znasz <span>świat?</span></h1>
+
+    <p>
+        Sprawdź swoją wiedzę, odkrywaj ciekawostki
+        i rywalizuj o najlepsze wyniki.
+        Świat czeka na odkrycie!
+    </p>
+
+    <button class="play-button" onclick="startGame()">
+        Zagraj teraz →
+    </button>
+</section>
+
+<section class="categories" id="categories">
+    <h2 class="section-title">Odkrywaj kategorie</h2>
+
+    <p class="section-description">
+        Wybierz temat i sprawdź swoją wiedzę.
+    </p>
+
+    <div class="cards">
+
+        <div class="card" onclick="chooseCategory('Geografia')">
+            <div class="emoji">🌍</div>
+            <h3>Geografia</h3>
+            <p>Państwa, stolice, kontynenty i miejsca.</p>
+        </div>
+
+        <div class="card" onclick="chooseCategory('Flagi')">
+            <div class="emoji">🏳️</div>
+            <h3>Flagi świata</h3>
+            <p>Poznaj flagi wszystkich zakątków świata.</p>
+        </div>
+
+        <div class="card" onclick="chooseCategory('Historia')">
+            <div class="emoji">🏛️</div>
+            <h3>Historia</h3>
+            <p>Wydarzenia, postacie i dawne cywilizacje.</p>
+        </div>
+
+        <div class="card" onclick="chooseCategory('Przyroda')">
+            <div class="emoji">🐘</div>
+            <h3>Przyroda</h3>
+            <p>Zwierzęta, rośliny i niezwykła natura.</p>
+        </div>
+
+        <div class="card" onclick="chooseCategory('Oceany')">
+            <div class="emoji">🌊</div>
+            <h3>Oceany i morza</h3>
+            <p>Wody, wyspy i podwodny świat.</p>
+        </div>
+
+        <div class="card" onclick="chooseCategory('Nauka')">
+            <div class="emoji">🔬</div>
+            <h3>Nauka</h3>
+            <p>Odkrycia, kosmos i niezwykłe fakty.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="challenge" id="challenge">
+    <div>
+        <h2>⚡ Codzienne wyzwanie</h2>
+        <p>Każdy dzień to nowa okazja do zdobycia punktów!</p>
+    </div>
+
+    <button class="play-button" onclick="startGame()">
+        Podejmij wyzwanie →
+    </button>
+</section>
+
+<footer>
+    © 2026 GEOBIQ. Wszystkie prawa zastrzeżone.
+</footer>
+
+<script>
+    function startGame() {
+        alert("Witaj w GEOBIQ! Już niedługo rozpoczniesz swoją przygodę!");
+    }
+
+    function chooseCategory(category) {
+        alert("Wybrana kategoria: " + category + ". Wkrótce dostępna!");
+    }
+</script>
+
+</body>
+</html>
