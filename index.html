@@ -236,33 +236,58 @@
 
 <body>
 <script>
+
 const music = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
 const volumeSlider = document.getElementById("volumeSlider");
 const volumeValue = document.getElementById("volumeValue");
 
-// Głośność początkowa
-music.volume = 0.4;
+// Odczytanie zapamiętanych ustawień
+const savedVolume = localStorage.getItem("geobiqVolume");
+const musicEnabled = localStorage.getItem("geobiqMusic") === "true";
 
-// Próba automatycznego uruchomienia muzyki
-music.play().catch(() => {
-    console.log("Przeglądarka czeka na zgodę użytkownika.");
+volumeSlider.value = savedVolume !== null ? savedVolume : 40;
+music.volume = volumeSlider.value / 100;
+volumeValue.textContent = volumeSlider.value + "%";
+
+// Automatyczne odtwarzanie
+music.muted = !musicEnabled;
+
+music.play().then(() => {
+    musicButton.textContent = musicEnabled
+        ? "🔊 Wycisz muzykę"
+        : "🔇 Włącz muzykę";
+}).catch(() => {
+    musicButton.textContent = "▶ Włącz muzykę";
 });
 
-// Przycisk włączania i wyciszania muzyki
-musicButton.addEventListener("click", () => {
-    music.muted = !music.muted;
+// Włączanie i wyciszanie muzyki
+musicButton.addEventListener("click", async () => {
+    if (music.muted) {
+        music.muted = false;
 
-    musicButton.textContent = music.muted
-        ? "🔇 Włącz muzykę"
-        : "🔊 Wycisz muzykę";
+        try {
+            await music.play();
+            localStorage.setItem("geobiqMusic", "true");
+            musicButton.textContent = "🔊 Wycisz muzykę";
+        } catch (error) {
+            music.muted = true;
+            alert("Nie udało się uruchomić muzyki.");
+        }
+    } else {
+        music.muted = true;
+        localStorage.setItem("geobiqMusic", "false");
+        musicButton.textContent = "🔇 Włącz muzykę";
+    }
 });
 
 // Regulacja głośności
 volumeSlider.addEventListener("input", () => {
     music.volume = volumeSlider.value / 100;
     volumeValue.textContent = volumeSlider.value + "%";
+    localStorage.setItem("geobiqVolume", volumeSlider.value);
 });
+    
 </script>    
 <audio id="backgroundMusic" autoplay muted loop>
     <source src="muzyka-chill.mp3" type="audio/mpeg">
